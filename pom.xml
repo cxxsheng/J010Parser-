@@ -20,6 +20,15 @@
             <artifactId>antlr4-runtime</artifactId>
             <version>4.13.2</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.microsoft</groupId>
+            <artifactId>z3</artifactId>
+            <version>4.8.12</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/libs/com.microsoft.z3.jar</systemPath>
+        </dependency>
+
     </dependencies>
 
 </project>

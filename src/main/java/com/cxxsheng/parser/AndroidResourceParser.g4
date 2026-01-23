@@ -23,7 +23,6 @@ statement
     | whileStmt
     | switchStmt
     | breakStmt
-    | block
 
 //    | SEMI
     ;
@@ -33,7 +32,7 @@ breakStmt
     ;
 
 whileStmt
-    : WHILE LPAREN expr RPAREN statement
+    : WHILE LPAREN expr RPAREN block
     ;
 
 switchStmt
@@ -41,7 +40,7 @@ switchStmt
     ;
 
 switchBlockStatementGroup
-    : switchLabel+ statement*
+    : switchLabel+ (statement* | block)
     ;
 
 switchLabel
@@ -50,7 +49,7 @@ switchLabel
     ;
 
 forStmt
-    : FOR LPAREN (assignStmt | exprStmt | ';') expr? SEMI expr? RPAREN statement
+    : FOR LPAREN (assignStmt | exprStmt | ';') expr? SEMI expr? RPAREN statementOrBlock
     ;
 
 exprStmt
@@ -59,7 +58,11 @@ exprStmt
 
 
 ifStmt
-    : IF LPAREN expr RPAREN statement (ELSE statement)?
+    : IF LPAREN expr RPAREN statementOrBlock (ELSE statementOrBlock)?
+    ;
+
+statementOrBlock:
+    statement | LBRACE statement* RBRACE
     ;
 
 block
@@ -75,7 +78,7 @@ typedefDecl
     ;
 
 enumDecl
-    : ENUM LT? IDENTIFIER? GT? LBRACE enumItemList RBRACE (IDENTIFIER)? SEMI?
+    : ENUM (LT type GT)? LBRACE enumItemList RBRACE (IDENTIFIER)? SEMI?
     ;
 
 enumItemList
@@ -83,11 +86,11 @@ enumItemList
     ;
 
 enumItem
-    : IDENTIFIER (ASSIGN expr)?
+    : assignStmt | IDENTIFIER
     ;
 
 structDecl
-    : STRUCT IDENTIFIER? (LPAREN paramList RPAREN)? LBRACE statement* RBRACE fieldAttributes? SEMI?
+    : STRUCT IDENTIFIER? (LPAREN paramList RPAREN)? block fieldAttributes? SEMI?
     ;
 
 
